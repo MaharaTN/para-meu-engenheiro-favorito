@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Priority: HIGH - Para Meu Dev</title>
+    <style>
+        body { background: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        h1 { color: #ce9178; }
+        #presenteBox { font-size: 80px; cursor: pointer; position: absolute; transition: all 0.2s ease; user-select: none; }
+        .hidden { display: none; }
+        #mensagem { color: #6a9955; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">if (amor == true) { clique no presente; }</h1>
+    <div id="presenteBox">🎁</div>
+    <p id="mensagem"></p>
+
+    <script>
+        const box = document.getElementById('presenteBox');
+        const msg = document.getElementById('mensagem');
+        const titulo = document.getElementById('titulo');
+        let podePegar = false;
+
+        // Timer de 7 segundos
+        setTimeout(() => {
+            podePegar = true;
+            msg.innerText = "// Ok, o sistema liberou o acesso. Pode clicar!";
+        }, 7000);
+
+        box.addEventListener('mouseover', () => {
+            if (!podePegar) {
+                // Faz a caixa fugir
+                const x = Math.random() * (window.innerWidth - 100);
+                const y = Math.random() * (window.innerHeight - 100);
+                box.style.left = `${x}px`;
+                box.style.top = `${y}px`;
+                msg.innerText = "// Acesso negado: tente novamente.";
+            }
+        });
+
+        box.addEventListener('click', () => {
+            if (podePegar) {
+                document.body.innerHTML = `
+                    <h1 style="color: #9cdcfe">System.out.println("PARABÉNS!");</h1>
+                    <p style="color: #dcdcaa">Seu Gift Card:</p>
+                    <div style="background: #333; padding: 20px; border-radius: 8px; font-size: 24px; color: #b5cea8;">
+                        CÓDIGO-GIFT-CARD-2026
+                    </div>
+                    <p style="margin-top:20px">// Feito com ❤️ por sua dev favorita</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
